@@ -6,29 +6,31 @@
 /*   By: rhadani <rhadani@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 19:09:54 by rhadani           #+#    #+#             */
-/*   Updated: 2026/12/12 19:17:17 by rhadani          ###   ########.fr       */
+/*   Updated: 2026/12/13 17:43:43 by rhadani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_putnbr_fd(int n)
-{
-    int     count;
+#include "ft_printf.h"
 
-    count = 0;
+int	ft_putnbr(int n)
+{
+	int	count;
+
+	count = 0;
 	if (n == -2147483648)
 	{
-		write(1, "-2147483648", 12);
-		return ;
+		count += write(1, "-2147483648", 11);
+		return (count);
 	}
 	{
 		if (n < 0)
 		{
-			count += ft_putchar_fd('-');
+			count += ft_putchar('-');
 			n = -n;
 		}
 		if (n >= 10)
-			ft_putnbr_fd(n / 10);
-		count += ft_putchar_fd((n % 10) + '0');
+			count += ft_putnbr(n / 10);
+		count += ft_putchar((n % 10) + '0');
 	}
-    return (count);
+	return (count);
 }

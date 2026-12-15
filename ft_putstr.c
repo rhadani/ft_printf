@@ -6,21 +6,23 @@
 /*   By: rhadani <rhadani@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 19:19:13 by rhadani           #+#    #+#             */
-/*   Updated: 2026/12/12 20:10:31 by rhadani          ###   ########.fr       */
+/*   Updated: 2026/12/13 17:43:49 by rhadani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int    ft_putstr_fd(char *s)
+#include "ft_printf.h"
+
+int	ft_putstr(char *s)
 {
-    int   i;
-    
-    i = 0;
-    if  (!s)
-        return (write(1, "(null)", 6));
-    while (s[i])
-    {
-        write(1, &s[i], 1);
-        i++;
-    }
-    return (i);
+	int	i;
+
+	i = 0;
+	if (!s)
+		return (ft_putstr("(null)"));
+	while (s[i])
+	{
+		ft_putchar(s[i]);
+		i++;
+	}
+	return (i);
 }

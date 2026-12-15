@@ -6,13 +6,15 @@
 /*   By: rhadani <rhadani@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 18:58:17 by rhadani           #+#    #+#             */
-/*   Updated: 2026/12/12 19:17:19 by rhadani          ###   ########.fr       */
+/*   Updated: 2026/12/13 17:29:53 by rhadani          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putchar_fd(char c)
+int	ft_putchar(char c)
 {
-	return (write(1, &c, 1));
+	if (write(1, &c, 1) == -1)
+		return (-1);
+	return (1);
 }
